@@ -70,4 +70,8 @@ public class ProductoService {
         return productos.findByPrecioBetweenOrderByPrecioAsc(min, max);
     }
 
+    public ResumenInventario resumen() {
+        return ResumenInventario.de(productos.findAll());
+    }
+
 }

@@ -63,4 +63,9 @@ public class ProductoController {
         return servicio.porRango(min, max).stream().map(ProductoRespuesta::de).toList();
     }
 
+    @GetMapping("/resumen")
+    public ResumenInventario resumen() {
+        return servicio.resumen();
+    }
+
 }

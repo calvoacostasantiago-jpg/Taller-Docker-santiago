@@ -118,4 +118,15 @@ class ProductoControllerTest {
         verifyNoInteractions(servicio);
     }
 
+    @Test
+    void resumenResponde200ConLosCuatroValores() throws Exception {
+        when(servicio.resumen()).thenReturn(new ResumenInventario(6, 159, 685500, 0));
+        mvc.perform(get("/api/productos/resumen"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.productos").value(6))
+                .andExpect(jsonPath("$.unidades").value(159))
+                .andExpect(jsonPath("$.valorInventario").value(685500))
+                .andExpect(jsonPath("$.agotados").value(0));
+    }
+
 }
