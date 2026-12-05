@@ -58,4 +58,9 @@ public class ProductoController {
         return ProductoRespuesta.de(servicio.reponer(id, reposicion.cantidad()));
     }
 
+    @GetMapping("/rango")
+    public List<ProductoRespuesta> porRango(@RequestParam int min, @RequestParam int max) {
+        return servicio.porRango(min, max).stream().map(ProductoRespuesta::de).toList();
+    }
+
 }
