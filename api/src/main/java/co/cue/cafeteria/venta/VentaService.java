@@ -38,4 +38,8 @@ public class VentaService {
     public List<VentaRespuesta> listar() {
         return ventas.findAllByOrderByIdDesc().stream().map(VentaRespuesta::de).toList();
     }
+    public List<TotalPorProducto> totales() {
+        return ventas.totalesPorProducto();
+    }
+
 }
