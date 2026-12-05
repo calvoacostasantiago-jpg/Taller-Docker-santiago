@@ -143,4 +143,21 @@ class CafeteriaApiTest {
                 .expectBody().jsonPath("$.stock").isEqualTo(22);
     }
 
+    @Test
+    void rangoIncluyeElCafeAmericanoConLimitesIguales() {
+        cliente.get().uri("/api/productos/rango?min=3500&max=3500").exchange()
+                .expectStatus().isOk().expectBody()
+                .jsonPath("$[*].nombre").value(java.util.List.class,
+                        nombres -> assertThat(nombres).contains("Café americano"));
+    }
+
+    @Test
+    void resumenIncluyeAlMenosLosProductosIniciales() {
+        cliente.get().uri("/api/productos/resumen").exchange()
+                .expectStatus().isOk().expectBody()
+                .jsonPath("$.productos").value(Integer.class, n -> assertThat(n).isGreaterThanOrEqualTo(6))
+                .jsonPath("$.unidades").value(Integer.class, n -> assertThat(n).isGreaterThanOrEqualTo(0))
+                .jsonPath("$.valorInventario").value(Number.class, n -> assertThat(n.longValue()).isGreaterThanOrEqualTo(0));
+    }
+
 }

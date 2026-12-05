@@ -93,7 +93,9 @@ jobs:
 
       - name: Ejecutar las pruebas de API
         working-directory: api
-        run: mvn -B -ntp test -Papi -Dapi.url=http://localhost:8080
+        run: |
+          mvn -B -ntp test -Papi -Dapi.url=http://localhost:8080
+          grep -E 'name="(rangoIncluyeElCafeAmericanoConLimitesIguales|resumenIncluyeAlMenosLosProductosIniciales)"' target/surefire-reports/TEST-*.xml
 
       - name: Mostrar los logs de los contenedores si algo falló
         if: failure()
