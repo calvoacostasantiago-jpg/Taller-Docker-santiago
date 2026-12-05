@@ -111,4 +111,11 @@ class ProductoControllerTest {
         verifyNoInteractions(servicio);
     }
 
+    @Test
+    void rangoSinMaximoResponde400() throws Exception {
+        mvc.perform(get("/api/productos/rango").param("min", "3000"))
+                .andExpect(status().isBadRequest());
+        verifyNoInteractions(servicio);
+    }
+
 }
