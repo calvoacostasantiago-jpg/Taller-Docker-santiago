@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+import org.junit.jupiter.params.provider.CsvSource;
 
 /** Pruebas unitarias puras: sin Spring, sin base de datos, solo la clase Producto. */
 @DisplayName("Producto")
@@ -47,6 +48,21 @@ class ProductoTest {
     @Nested
     @DisplayName("al venderlo")
     class AlVenderlo {
+        @ParameterizedTest(name = "{0} capuchinos cuestan {1}")
+        @CsvSource({"9, 49500", "10, 49500", "11, 54450"})
+        void aplicaDescuentoDesdeDiezUnidades(int cantidad, int esperado) {
+            Producto producto = new Producto("Capuchino", Categoria.BEBIDA, 5500, 40);
+            assertThat(producto.vender(cantidad)).isEqualTo(esperado);
+            assertThat(producto.getStock()).isEqualTo(40 - cantidad);
+        }
+
+        @Test
+        void docePandebonosCuestan27000() {
+            Producto producto = new Producto("Pandebono", Categoria.PANADERIA, 2500, 30);
+            assertThat(producto.vender(12)).isEqualTo(27000);
+            assertThat(producto.getStock()).isEqualTo(18);
+        }
+
 
         private Producto capuchino;
 
